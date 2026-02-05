@@ -1,0 +1,18 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit",
+    "source.sortMembers": "explicit"
+  },
+  "material-icon-theme.activeIconPack": "react_redux",
+  "material-icon-theme.files.associations": {
+    "*.ts": "typescript",
+    "*.tsx": "typescript",
+    "*.js": "javascript",
+    "*.jsx": "javascript"
+  },
+  "workbench.colorCustomizations": {
+    "statusBar.background": "#292D31",
+    "statusBar.foreground": "#C9C9C9"
+  }
+}

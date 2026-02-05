@@ -1,50 +1,136 @@
-# Welcome to your Expo app 👋
+# 📸 Obscura Camera App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo experimental feito com **Expo + React Native** focado em testar captura de **foto e vídeo**, preview de mídia, integração com **react-native-vision-camera** e fluxo completo de mídia (captura → visualização → salvar ou descartar).
 
-## Get started
+Este projeto **não tem objetivo de produção** — ele funciona como um **laboratório / playground** para validar arquitetura, APIs modernas do Expo e experiência de câmera.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Funcionalidades
 
-2. Start the app
+### Câmera
 
-   ```bash
-   npx expo start
-   ```
+- Captura de **foto**
+- Gravação de **vídeo** (pressionar e segurar)
+- Alternar câmera frontal / traseira
+- Controle de **zoom**
+- Controle de **exposição**
+- Flash, torch e indicadores visuais de gravação
 
-In the output, you'll find options to open the app in a
+### Mídia
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Seleção de **imagem ou vídeo da galeria**
+- Download automático de mídias na nuvem (`shouldDownloadFromNetwork`)
+- Preview dedicado de foto ou vídeo
+- Reprodução automática de vídeo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Ações
 
-## Get a fresh project
+- Salvar mídia na galeria do dispositivo
+- Descartar e retornar
 
-When you're ready, run:
+### Navegação
 
-```bash
-npm run reset-project
+- Navegação baseada em **Expo Router v6**
+- Tela de permissões dedicada
+- Separação clara de responsabilidades por tela
+
+---
+
+## Stack utilizada
+
+- **Expo SDK (latest)**
+- **React Native**
+- **Expo Router v6**
+- **react-native-vision-camera**
+- **expo-image**
+- **expo-video**
+- **expo-image-picker**
+- **expo-media-library**
+- **react-native-gesture-handler**
+- **react-native-reanimated**
+
+---
+
+## Estrutura resumida
+
+```md
+app/
+├─ index.tsx # Tela principal da câmera
+├─ media.tsx # Preview da mídia capturada
+├─ permissions.tsx # Tela de permissões
+│
+hooks/
+├─ use-camera-controls.ts
+├─ use-camera-active.ts
+├─ use-video-recording.ts
+│
+components/
+├─ ObscuraButton.tsx
+├─ ZoomControls.tsx
+├─ ExposureControls.tsx
+├─ ThemedView.tsx
+└─ ThemedText.tsx
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Permissões necessárias
 
-To learn more about developing your project with Expo, look at the following resources:
+O app solicita:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Câmera
+- Microfone (para vídeo)
+- Acesso à galeria
 
-## Join the community
+Tudo é tratado de forma explícita antes do uso.
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Rodando o projeto
+
+```bash
+npm install
+npx expo prebuild
+npx expo run:android
+# ou
+npx expo run:ios
+```
+
+> ⚠️ Este projeto **usa código nativo** (Vision Camera), então **não funciona no Expo Go**.
+
+---
+
+## Objetivo do projeto
+
+Este app existe para:
+
+- Testar APIs modernas de câmera
+- Validar fluxo de mídia real (foto + vídeo)
+- Experimentar arquitetura com Expo Router
+- Servir como base para projetos futuros
+
+Ele **não inclui**:
+
+- Edição avançada de mídia
+- Upload para backend
+- Persistência de estado
+
+Essas features foram propositalmente deixadas de fora.
+
+---
+
+## Escopo consciente
+
+Este projeto evita **feature creep**.
+Tudo aqui existe para:
+
+> _testar, aprender e validar decisões técnicas_
+
+Nada além disso
+
+---
+
+## Licença
+
+Uso livre para estudo, testes e experimentação.
